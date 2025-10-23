@@ -9,6 +9,46 @@
 
 This assignment brings together **five essential design patterns** from Weeks 7-8 in one cohesive game character system. You'll implement behavioral patterns (Strategy, Command, Template Method) and creational patterns (Factory Method, Builder) while understanding how patterns work together in real applications.
 
+## What You're Building
+
+You're building a **turn-based RPG combat system** - not a playable game, but a professional-quality **demonstration framework** that shows how game developers use design patterns to create flexible, maintainable code.
+
+Think of classic RPGs like Final Fantasy or Pokémon:
+- Different **character classes** (Warrior, Mage, Archer, Rogue) with unique abilities
+- Each character has **stats** (HP, attack power, defense, mana)
+- Characters **attack** using different strategies (melee, magic, ranged)
+- Combat follows **sequences** (prepare → strike → follow-up)
+- Actions are **undoable** (command pattern for save states)
+
+### Why These Patterns?
+
+Each pattern solves a real game development problem:
+
+1. **Strategy Pattern**: How do you make a Warrior fight differently than a Mage without messy if-statements everywhere?
+2. **Factory Method**: How do you create complex characters without repeating setup code?
+3. **Builder Pattern**: How do you customize characters beyond factory presets?
+4. **Command Pattern**: How do you implement undo/redo and track action history?
+5. **Template Method**: How do you standardize combat sequences while allowing variations?
+
+### What Makes This Real
+
+This isn't toy code - it demonstrates professional techniques:
+- **Open-Closed Principle**: Add new character types or strategies without modifying existing code
+- **Composition over Inheritance**: Characters have strategies rather than being locked into class hierarchies
+- **Testability**: Every behavior is isolated and testable
+- **Modern Java**: Uses records, switch expressions, and functional interfaces
+
+### Your Learning Journey
+
+You'll implement **17 TODOs** across the five patterns. As you complete each one:
+- More tests pass (48 total tests)
+- The system becomes more capable
+- You see patterns working together
+
+When finished, run `./gradlew run` to see an interactive demo showing all patterns collaborating in realistic battle scenarios.
+
+This is how you learn design patterns - not from abstract diagrams, but from building a system that **solves real problems with elegant solutions**.
+
 ## Learning Objectives
 
 - Master the Strategy pattern for interchangeable algorithms
@@ -32,6 +72,171 @@ A game character system with complete domain models but missing pattern implemen
 - ❌ **Template Method**: Battle sequence templates (3 TODOs)
 
 Your task: **Implement all TODOs to make the tests pass**.
+
+## What Success Looks Like
+
+When you've completed all 17 TODOs, you'll be able to run the interactive demo to see all patterns working together:
+
+```bash
+./gradlew run --quiet --console=plain
+```
+
+<details>
+<summary><strong>Click to see the complete demo output</strong></summary>
+
+```
+============================================================
+DESIGN PATTERNS GAME DEMO
+============================================================
+
+============================================================
+DEMO 1: FACTORY METHOD PATTERN
+============================================================
+Creating characters using factory methods...
+
+✓ Conan (WARRIOR) - HP: 150/150, ATK: 40, DEF: 30
+  - High health, melee attack, heavy armor
+
+✓ Gandalf (MAGE) - HP: 80/80, ATK: 60, DEF: 10
+  - High mana, magic attack, standard defense
+
+✓ Legolas (ARCHER) - HP: 100/100, ATK: 50, DEF: 15
+  - Balanced stats, ranged attack with crits
+
+✓ Rogue (ROGUE) - HP: 90/90, ATK: 55, DEF: 20
+  - Agile stats, melee attack
+
+Factory Pattern Benefits:
+• Pre-configured characters with sensible defaults
+• Open-Closed Principle: Add new types without changing existing code
+• Encapsulates complex object creation
+
+============================================================
+DEMO 2: STRATEGY PATTERN
+============================================================
+Demonstrating interchangeable attack strategies...
+
+Initial Setup:
+  Attacker: Fighter (WARRIOR) - HP: 150/150, ATK: 40, DEF: 30
+  Target:   Target (WARRIOR) - HP: 150/150, ATK: 40, DEF: 30
+
+1. Using MELEE attack strategy:
+   → Damage: 48 (attack power × 1.2)
+
+2. Using MAGIC attack strategy (with a Mage):
+   → Damage: 70 (attack power + mana/10)
+   → Mana before: 100, after: 90
+
+3. Switching to RANGED attack strategy:
+   → Damage: 32 (attack power × 0.8)
+
+Strategy Pattern Benefits:
+• Algorithms are interchangeable at runtime
+• Open-Closed Principle: Add new strategies without modifying existing code
+• Clean separation of concerns
+
+============================================================
+DEMO 3: COMMAND PATTERN
+============================================================
+Demonstrating commands with undo...
+
+Initial State:
+  Hero:  150/150 HP
+  Enemy: 150/150 HP
+
+→ Executing ATTACK command:
+  Hero:  150/150 HP
+  Enemy: 132/150 HP (damaged!)
+
+→ Undoing ATTACK command:
+  Hero:  150/150 HP
+  Enemy: 150/150 HP (restored!)
+
+→ Executing HEAL command:
+  Hero damaged: 143/150 HP
+  Hero healed:  150/150 HP
+
+→ Undoing HEAL command:
+  Hero:  143/150 HP (restored to before heal!)
+
+Command Pattern Benefits:
+• Actions are first-class objects
+• Undo/redo support
+• Command history and logging
+• Macro commands (combine multiple commands)
+
+============================================================
+DEMO 4: TEMPLATE METHOD PATTERN
+============================================================
+Demonstrating customizable battle sequences...
+
+Initial State:
+  Attacker: 150/150 HP
+  Defender: 150/150 HP
+
+1. STANDARD Battle Sequence:
+   Steps: begin → preAttack → attack → postAttack → end
+   Attacker: 150/150 HP
+   Defender: 132/150 HP (damaged!)
+
+2. POWER ATTACK Battle Sequence:
+   Steps: begin → power-up → powered attack → recoil → end
+   Attacker: 135/150 HP (recoil damage!)
+   Defender: 122/150 HP (MORE damage!)
+   Recoil taken: 15 HP
+
+Template Method Pattern Benefits:
+• Algorithm structure is fixed (can't be changed)
+• Individual steps can be customized (hooks)
+• Code reuse through inheritance
+• Inversion of Control ("Hollywood Principle")
+
+============================================================
+DEMO 5: ALL PATTERNS WORKING TOGETHER
+============================================================
+A complete battle scenario...
+
+1. FACTORY creates characters:
+   ✓ Hero (Warrior) vs Boss (Mage)
+
+2. STRATEGY determines behavior:
+   ✓ Hero uses Melee attack, Heavy armor defense
+   ✓ Boss uses Magic attack, Standard defense
+
+3. COMMAND executes Turn 1:
+   ✓ Hero attacks Boss
+     Boss: 37/80 HP
+
+4. TEMPLATE METHOD executes Boss turn:
+   ✓ Boss uses POWER ATTACK
+     Hero: 95/150 HP
+     Boss: 29/80 HP (recoil)
+
+5. COMMAND heals Hero:
+   ✓ Hero healed +25 HP
+     Hero: 120/150 HP
+
+6. COMMAND maintains history:
+   ✓ Commands executed: 2
+   ✓ Can undo last 2 actions
+
+Patterns Collaboration:
+• FACTORY creates objects with sensible defaults
+• BUILDER provides flexibility beyond factory
+• STRATEGY makes behavior interchangeable
+• COMMAND makes actions undoable
+• TEMPLATE METHOD standardizes processes
+
+→ Together they create flexible, maintainable code!
+
+============================================================
+Demo complete! All patterns working together.
+============================================================
+```
+
+</details>
+
+This demo shows how all five patterns collaborate to create a flexible, maintainable system. Your goal is to implement the 17 TODOs to achieve this result!
 
 ## Pattern Overview
 
