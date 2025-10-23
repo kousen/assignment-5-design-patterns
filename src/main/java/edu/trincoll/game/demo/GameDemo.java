@@ -33,7 +33,7 @@ public class GameDemo {
         demoStrategyPattern();
         demoCommandPattern();
         demoTemplateMethodPattern();
-        demoPatternsWorking Together();
+        demoPatternsWorkingTogether();
 
         System.out.println("\n" + "=".repeat(60));
         System.out.println("Demo complete! All patterns working together.");
@@ -97,11 +97,12 @@ public class GameDemo {
         System.out.println("   → Damage: " + damage1 + " (attack power × 1.2)");
 
         // Strategy 2: Change to Magic Attack at runtime
-        System.out.println("\n2. Switching to MAGIC attack strategy:");
-        attacker.setAttackStrategy(new MagicAttackStrategy());
-        int damage2 = attacker.attack(target);
+        // Note: Warriors have 0 mana, so let's use a mage for this demo
+        System.out.println("\n2. Using MAGIC attack strategy (with a Mage):");
+        Character mage = CharacterFactory.createMage("Wizard");
+        int damage2 = mage.attack(target);
         System.out.println("   → Damage: " + damage2 + " (attack power + mana/10)");
-        System.out.println("   → Mana consumed: 10");
+        System.out.println("   → Mana before: 100, after: " + mage.getStats().mana());
 
         // Strategy 3: Change to Ranged Attack
         System.out.println("\n3. Switching to RANGED attack strategy:");
