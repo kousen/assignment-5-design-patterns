@@ -76,6 +76,14 @@ public class Character {
         stats = stats.withHealth(stats.health() + amount);
     }
 
+    /**
+     * Set health directly (used for command undo operations and testing).
+     * Use with caution - bypasses defense calculations.
+     */
+    public void setHealth(int health) {
+        stats = stats.withHealth(health);
+    }
+
     // Mana management
     public void useMana(int amount) {
         if (stats.mana() < amount) {
@@ -166,8 +174,25 @@ public class Character {
          * while ensuring all required fields are provided before construction.
          */
         public Character build() {
-            // TODO: Implement validation and construction
-            throw new UnsupportedOperationException("TODO 3: Implement build() method");
+            // Validate all required fields are non-null
+            if (name == null) {
+                throw new IllegalStateException("name is required");
+            }
+            if (type == null) {
+                throw new IllegalStateException("type is required");
+            }
+            if (stats == null) {
+                throw new IllegalStateException("stats is required");
+            }
+            if (attackStrategy == null) {
+                throw new IllegalStateException("attackStrategy is required");
+            }
+            if (defenseStrategy == null) {
+                throw new IllegalStateException("defenseStrategy is required");
+            }
+
+            // Construct and return character
+            return new Character(name, type, stats, attackStrategy, defenseStrategy);
         }
     }
 

@@ -32,14 +32,24 @@ public class HealCommand implements GameCommand {
 
     @Override
     public void execute() {
-        // TODO 4b: Implement heal execution
-        throw new UnsupportedOperationException("TODO 4b: Implement HealCommand.execute()");
+        // Store health before healing
+        int healthBefore = target.getStats().health();
+
+        // Heal the target
+        target.heal(amount);
+
+        // Store health after healing
+        int healthAfter = target.getStats().health();
+
+        // Calculate actual healing done (respects max health)
+        actualHealingDone = healthAfter - healthBefore;
     }
 
     @Override
     public void undo() {
-        // TODO 4b: Implement heal undo
-        throw new UnsupportedOperationException("TODO 4b: Implement HealCommand.undo()");
+        // Set health directly to undo healing (can't use takeDamage as it applies defense)
+        int currentHealth = target.getStats().health();
+        target.setHealth(currentHealth - actualHealingDone);
     }
 
     @Override
